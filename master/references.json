@@ -57,9 +57,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-09-22 13:11:26 +0200",
-      "hash" : "f962ac731fb7f0af2be4cd99fe4dc4719e0a3b51",
-      "title" : "site: bump astro & s\u00e4tteri"
+      "date" : "2026-11-30 16:43:06 +0100",
+      "hash" : "002f28ac35c03feebe80d6ac2e34b42dce6441e1",
+      "title" : "site: implement the landing page design"
     }
   },
   "type" : "branch",
