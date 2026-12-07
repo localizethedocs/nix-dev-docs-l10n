@@ -57,9 +57,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-09-22 13:11:26 +0200",
-      "hash" : "f962ac731fb7f0af2be4cd99fe4dc4719e0a3b51",
-      "title" : "site: bump astro & s\u00e4tteri"
+      "date" : "2026-12-04 17:35:40 +0100",
+      "hash" : "c33c0f3aeb4186d0359ee061bf6775337c94fab4",
+      "title" : "site/layout: move the rail shift into scoped CSS"
     }
   },
   "type" : "branch",

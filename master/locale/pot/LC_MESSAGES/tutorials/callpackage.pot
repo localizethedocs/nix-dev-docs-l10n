@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nix.dev master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 16:10+0000\n"
+"POT-Creation-Date: 2026-12-07 21:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -134,10 +134,10 @@ msgid ""
 "`hello.nix` declares a function which takes as argument an attribute set "
 "with one element `writeShellScriptBin`. [`writeShellScriptBin`](https://"
 "nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeShellScriptBin) is a "
-"function that happens to exist in Nixpkgs, a [build helper](https://nixos."
-"org/manual/nixpkgs/unstable/#part-builders) that returns a derivation. The "
-"derivation output in this case contains an executable shell script in `$out/"
-"bin/hello` that prints \"Hello world\" when run."
+"function that happens to exist in Nixpkgs, a [build helper](https://"
+"nixos.org/manual/nixpkgs/unstable/#part-builders) that returns a derivation. "
+"The derivation output in this case contains an executable shell script in "
+"`$out/bin/hello` that prints \"Hello world\" when run."
 msgstr ""
 
 #: ../../../tutorials/callpackage.md:62
@@ -303,8 +303,8 @@ msgstr ""
 
 #: ../../../tutorials/callpackage.md:159
 msgid ""
-"Add a third attribute `hello-folks` to `default.nix` and set it to `hello."
-"override` called with a new value for `audience`:"
+"Add the `hello-folks` attribute to `default.nix` and set it to "
+"`hello.override` called with a new value for `audience`:"
 msgstr ""
 
 #: ../../../tutorials/callpackage.md:161
@@ -336,8 +336,8 @@ msgstr ""
 
 #: ../../../tutorials/callpackage.md:182
 msgid ""
-"Building `hello-folks` attribute and running the resulting executable will "
-"again produce a new version of the script:"
+"Building the `hello-folks` attribute and running the resulting executable "
+"will again produce a new version of the script:"
 msgstr ""
 
 #: ../../../tutorials/callpackage.md:184
