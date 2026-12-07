@@ -19,17 +19,17 @@ msgstr ""
 
 #: ../../../contributing/how-to-get-help.md:2
 msgid "How to get help"
-msgstr ""
+msgstr "如何获取帮助"
 
 #: ../../../contributing/how-to-get-help.md:4
 msgid ""
 "If you need assistance with one of your contributions, there are a few "
 "places you can go for help."
-msgstr ""
+msgstr "如果您需要您的贡献之一的帮助，有几个地方您可以去寻求帮助。"
 
 #: ../../../contributing/how-to-get-help.md:7
 msgid "How to find maintainers"
-msgstr ""
+msgstr "如何找到维护者"
 
 #: ../../../contributing/how-to-get-help.md:9
 msgid ""

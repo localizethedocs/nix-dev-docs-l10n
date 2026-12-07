@@ -274,7 +274,7 @@ msgstr ""
 
 #: ../../../contributing/how-to-contribute.md:120
 msgid "How to get help"
-msgstr ""
+msgstr "如何获取帮助"
 
 #: ../../../contributing/how-to-contribute.md:122
 msgid ""
