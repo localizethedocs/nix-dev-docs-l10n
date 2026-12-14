@@ -20,7 +20,7 @@ msgstr ""
 #: ../../../tutorials/callpackage.md:0
 msgid ""
 "tutorial, callPackage, override, package, customise, parameters, nix, nixpkgs"
-msgstr ""
+msgstr "教程, 调用包, 覆盖, 包, 定制, 参数, Nix, Nixpkgs"
 
 #: ../../../tutorials/callpackage.md:9
 msgid "Package parameters and overrides with `callPackage`"
@@ -40,6 +40,8 @@ msgid ""
 "and configurations: the Nix language. It is used to build the Nix package "
 "collection, known as {term}`Nixpkgs`."
 msgstr ""
+"Nix 搭载了一种用于创建软件包和配置的专用编程语言：Nix 语言。它用于构建名为 "
+"{term}`Nixpkgs` 的 Nix 软件包集合。"
 
 #: ../../../tutorials/callpackage.md:19
 msgid ""
@@ -47,6 +49,8 @@ msgid ""
 "to abstract over common patterns. One of the most prominent patterns in "
 "Nixpkgs is parametrisation of package recipes."
 msgstr ""
+"作为纯函数式语言，Nix 允许声明自定义函数来抽象常见模式。在 Nixpkgs 中最显著的"
+"模式之一是对软件包配方的参数化。"
 
 #: ../../../tutorials/callpackage.md:22
 msgid "Overview"
@@ -63,6 +67,11 @@ msgid ""
 "fd268b4852d39c18e604c584dd49a611dc795a9b). This tutorial shows how to use it "
 "and why it's beneficial."
 msgstr ""
+"Nixpkgs 本身是一个相当大的软件项目，随着时间的推移，其编码规范和使用习惯也逐"
+"渐形成。它已经[建立了一种惯例](https://github.com/nixos/nixpkgs/commit/"
+"d17f0f9cbca38fabb71624f069cd4c0d6feace92)，通过名为 [`callPackage`](https://"
+"github.com/NixOS/nixpkgs/commit/fd268b4852d39c18e604c584dd49a611dc795a9b) 的"
+"函数，用自动设置组成参数化的软件包。本教程展示了如何使用它以及它为什么有益。"
 
 #: ../../../tutorials/callpackage.md:28
 msgid "What will you learn?"
@@ -139,6 +148,12 @@ msgid ""
 "The derivation output in this case contains an executable shell script in "
 "`$out/bin/hello` that prints \"Hello world\" when run."
 msgstr ""
+"`hello.nix` 声明了一个函数，它的参数是一个包含一个元素 `writeShellScriptBin` "
+"的属性集。[`writeShellScriptBin`](https://nixos.org/manual/nixpkgs/unstable/"
+"#trivial-builder-writeShellScriptBin) 是一个存在于 Nixpkgs 中的函数，一个[构"
+"建辅助工具](https://nixos.org/manual/nixpkgs/unstable/#part-builders)，它会返"
+"回一个 derivation。在这个例子里，derivation 的输出包含一个可执行的 shell 脚"
+"本，位于 `$out/bin/hello`，运行时会打印 “Hello world”。"
 
 #: ../../../tutorials/callpackage.md:62
 msgid "Now create a file `default.nix` with the following contents:"

@@ -36,6 +36,7 @@ msgid ""
 "For better efficiency and a higher chance of success, you should try "
 "contacting individuals or groups with more specific knowledge first:"
 msgstr ""
+"为了提高效率和更大的成功机会，您应该先尝试联系拥有更具体知识的个人或群体："
 
 #: ../../../contributing/how-to-get-help.md:11
 msgid ""
@@ -43,10 +44,12 @@ msgid ""
 "in the [`maintainers`](https://nixos.org/manual/nixpkgs/stable/#var-meta-"
 "maintainers) attribute."
 msgstr ""
+"如果你的贡献是针对Nixpkgs中的一个软件包，请在[`maintainers`](https://"
+"nixos.org/manual/nixpkgs/stable/#var-meta-maintainers)属性中查找其维护者。"
 
 #: ../../../contributing/how-to-get-help.md:14
 msgid "Check if any teams are responsible for the relevant subsystem:"
-msgstr ""
+msgstr "检查是否有团队负责相关子系统："
 
 #: ../../../contributing/how-to-get-help.md:15
 msgid "On the [NixOS website](https://nixos.org/community/#governance-teams)."
