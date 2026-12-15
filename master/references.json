@@ -57,9 +57,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-09-22 13:11:26 +0200",
-      "hash" : "f962ac731fb7f0af2be4cd99fe4dc4719e0a3b51",
-      "title" : "site: bump astro & s\u00e4tteri"
+      "date" : "2026-12-14 21:49:05 +0000",
+      "hash" : "ad37f06f1a8cf07c5361d8f9e50f460534f111f0",
+      "title" : "docs: clarify deployment SSH access for distributed builds (#1363)"
     }
   },
   "type" : "branch",
