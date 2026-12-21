@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nix.dev master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 16:10+0000\n"
+"POT-Creation-Date: 2026-12-21 17:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -205,55 +205,73 @@ msgstr ""
 msgid "nixos-rebuild switch --no-flake --target-host root@remotemachine\n"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:107
+#: ../../../tutorials/nixos/distributed-builds-setup.md:108
+msgid ""
+"This command logs into the remote machine as `root`, as set up in []"
+"(provisioning-remote-machines-tutorial). The unprivileged `remotebuild` "
+"account is only for remote build traffic; it cannot substitute for the "
+"deployment login."
+msgstr ""
+
+#: ../../../tutorials/nixos/distributed-builds-setup.md:111
+msgid ""
+"If SSH fails with `Permission denied (publickey)`, check that the remote "
+"machine [allows root login](https://search.nixos.org/options?"
+"query=services.openssh.settings.PermitRootLogin&show=option:services.openssh.settings.PermitRootLogin) "
+"and that your public key is among the [authorized keys](https://"
+"search.nixos.org/options?query=authorizedKeys.keys&show=option:users.users."
+"<name>.openssh.authorizedKeys.keys) of the account you activate with."
+msgstr ""
+
+#: ../../../tutorials/nixos/distributed-builds-setup.md:114
 msgid "Test authentication"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:109
+#: ../../../tutorials/nixos/distributed-builds-setup.md:116
 msgid ""
 "Make sure that the SSH connection and authentication work. On the *local "
 "machine*, run as `root`:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:112
+#: ../../../tutorials/nixos/distributed-builds-setup.md:119
 msgid ""
 "# ssh remotebuild@remotemachine -i /root/.ssh/remotebuild \"echo hello\"\n"
 "hello\n"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:117
+#: ../../../tutorials/nixos/distributed-builds-setup.md:124
 msgid "If the `hello` message is visible, the authentication works."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:119
+#: ../../../tutorials/nixos/distributed-builds-setup.md:126
 msgid ""
-"This test login also adds the host key of the remote builder to the `/root/."
-"ssh/known_hosts` file of the local machine. Future logins will not be "
+"This test login also adds the host key of the remote builder to the `/"
+"root/.ssh/known_hosts` file of the local machine. Future logins will not be "
 "interrupted by host key checks."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:123
+#: ../../../tutorials/nixos/distributed-builds-setup.md:130
 msgid "Set up distributed builds"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:126
+#: ../../../tutorials/nixos/distributed-builds-setup.md:133
 msgid ""
 "If your *local machine* runs NixOS, skip this section and [configure Nix "
 "through module options](distributed-builds-config-nixos)."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:129
+#: ../../../tutorials/nixos/distributed-builds-setup.md:136
 msgid ""
 "Configure Nix to use the remote builder by adding to the [Nix configuration "
 "file](https://nix.dev/manual/nix/2.23/command-ref/conf-file) as `root`:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:131
+#: ../../../tutorials/nixos/distributed-builds-setup.md:138
 msgid ""
 "# cat << EOF >> /etc/nix/nix.conf\n"
 "builders = ssh-ng://remotebuild@remotebuilder $(nix-instantiate --eval -E "
-"builtins.currentSystem) /root/.ssh/remotemachine - - nixos-test,big-parallel,"
-"kvm\n"
+"builtins.currentSystem) /root/.ssh/remotemachine - - nixos-test,big-"
+"parallel,kvm\n"
 "builders-use-substitutes = true\n"
 msgstr ""
 
@@ -261,52 +279,52 @@ msgstr ""
 msgid "Detailed explanation"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:138
+#: ../../../tutorials/nixos/distributed-builds-setup.md:145
 msgid ""
 "The first line registers the remote machine as a remote builder by specifying"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:139
+#: ../../../tutorials/nixos/distributed-builds-setup.md:146
 msgid "The protocol, user, and hostname"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:140
+#: ../../../tutorials/nixos/distributed-builds-setup.md:147
 msgid ""
 "The *local machine*'s [system type](https://nix.dev/manual/nix/2.23/command-"
 "ref/conf-file#conf-system)"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:142
-#: ../../../tutorials/nixos/distributed-builds-setup.md:206
+#: ../../../tutorials/nixos/distributed-builds-setup.md:149
+#: ../../../tutorials/nixos/distributed-builds-setup.md:213
 msgid "This will delegate jobs for that system type to the *remote machine*."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:144
-#: ../../../tutorials/nixos/distributed-builds-setup.md:203
+#: ../../../tutorials/nixos/distributed-builds-setup.md:151
+#: ../../../tutorials/nixos/distributed-builds-setup.md:210
 msgid "The location of the SSH key"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:145
-#: ../../../tutorials/nixos/distributed-builds-setup.md:208
+#: ../../../tutorials/nixos/distributed-builds-setup.md:152
+#: ../../../tutorials/nixos/distributed-builds-setup.md:215
 msgid ""
 "A list of [supported system features](https://nix.dev/manual/nix/2.23/"
 "command-ref/conf-file#conf-system-features)"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:147
-#: ../../../tutorials/nixos/distributed-builds-setup.md:210
+#: ../../../tutorials/nixos/distributed-builds-setup.md:154
+#: ../../../tutorials/nixos/distributed-builds-setup.md:217
 msgid ""
 "This particular list must be specified to delegate building compilers and "
 "running [NixOS VM tests](integration-testing-vms) to remote machines."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:149
+#: ../../../tutorials/nixos/distributed-builds-setup.md:156
 msgid ""
 "See the [reference documentation on the  `builders` setting](https://nix.dev/"
 "manual/nix/2.23/command-ref/conf-file#conf-builders) for details."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:151
+#: ../../../tutorials/nixos/distributed-builds-setup.md:158
 msgid ""
 "The second line instructs all remote builders to obtain dependencies from "
 "its own binary caches instead of from the *local machine*. This assumes that "
@@ -314,7 +332,7 @@ msgid ""
 "machine's internet connection."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:155
+#: ../../../tutorials/nixos/distributed-builds-setup.md:162
 msgid "To activate this configuration, restart the Nix daemon:"
 msgstr ""
 
@@ -322,11 +340,11 @@ msgstr ""
 msgid "Linux"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:160
+#: ../../../tutorials/nixos/distributed-builds-setup.md:167
 msgid "On Linux with `systemd`, run as `root`:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:162
+#: ../../../tutorials/nixos/distributed-builds-setup.md:169
 msgid "# systemctl restart nix-daemon.service\n"
 msgstr ""
 
@@ -334,27 +352,27 @@ msgstr ""
 msgid "macOS"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:168
+#: ../../../tutorials/nixos/distributed-builds-setup.md:175
 msgid "On macOS, run as `root`:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:170
+#: ../../../tutorials/nixos/distributed-builds-setup.md:177
 msgid ""
 "# sudo launchctl stop org.nixos.nix-daemon\n"
 "# sudo launchctl start org.nixos.nix-daemon\n"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:178
+#: ../../../tutorials/nixos/distributed-builds-setup.md:185
 msgid "NixOS"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:180
+#: ../../../tutorials/nixos/distributed-builds-setup.md:187
 msgid ""
 "If your *local machine* runs NixOS, in its configuration directory create "
 "the file `distributed-builds.nix`:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:182
+#: ../../../tutorials/nixos/distributed-builds-setup.md:189
 msgid ""
 "{ pkgs, ... }:\n"
 "{\n"
@@ -373,29 +391,29 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:201
+#: ../../../tutorials/nixos/distributed-builds-setup.md:208
 msgid ""
 "This configuration module enables distributed builds and adds the remote "
 "builder, specifying:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:202
+#: ../../../tutorials/nixos/distributed-builds-setup.md:209
 msgid "The SSH hostname and username"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:204
+#: ../../../tutorials/nixos/distributed-builds-setup.md:211
 msgid ""
 "Which  *local machine*'s [system type](https://nix.dev/manual/nix/2.23/"
 "command-ref/conf-file#conf-system)"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:212
+#: ../../../tutorials/nixos/distributed-builds-setup.md:219
 msgid ""
-"See the [NixOS option documentation on `nix.buildMachines`](https://search."
-"nixos.org/options?query=nix.buildMachines) for details."
+"See the [NixOS option documentation on `nix.buildMachines`](https://"
+"search.nixos.org/options?query=nix.buildMachines) for details."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:214
+#: ../../../tutorials/nixos/distributed-builds-setup.md:221
 msgid ""
 "The `builders-use-substitutes` instructs all remote builders to obtain "
 "dependencies from its own binary caches instead of from the *local machine*. "
@@ -403,11 +421,11 @@ msgid ""
 "fast as the local machine's internet connection."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:218
+#: ../../../tutorials/nixos/distributed-builds-setup.md:225
 msgid "Add the new NixOS module to the existing machine configuration:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:220
+#: ../../../tutorials/nixos/distributed-builds-setup.md:227
 msgid ""
 "{\n"
 "  imports = [\n"
@@ -418,23 +436,23 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:230
+#: ../../../tutorials/nixos/distributed-builds-setup.md:237
 msgid "Activate the new configuration as `root`:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:232
+#: ../../../tutorials/nixos/distributed-builds-setup.md:239
 msgid "# nixos-rebuild switch\n"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:237
+#: ../../../tutorials/nixos/distributed-builds-setup.md:244
 msgid "Test distributed builds"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:239
+#: ../../../tutorials/nixos/distributed-builds-setup.md:246
 msgid "Try building a new derivation on the *local machine*:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:241
+#: ../../../tutorials/nixos/distributed-builds-setup.md:248
 msgid ""
 "$ nix-build --max-jobs 0 -E \"$(cat << EOF\n"
 "(import <nixpkgs> {}).writeText \"test\" \"$(date)\"\n"
@@ -451,7 +469,7 @@ msgid ""
 "/nix/store/hvj5vyg4723nly1qh5a8daifbi1yisb3-test\n"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:255
+#: ../../../tutorials/nixos/distributed-builds-setup.md:262
 msgid ""
 "The resulting derivation changes on every invocation because it depends on "
 "the current system time, and thus can never be in the local cache. The [`--"
@@ -459,24 +477,24 @@ msgid ""
 "ref/conf-file#conf-max-jobs) forces Nix to build it on the remote builder."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:258
+#: ../../../tutorials/nixos/distributed-builds-setup.md:265
 msgid ""
 "The last output line contains the output path and indicates that build "
 "distribution works as expected."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:260
+#: ../../../tutorials/nixos/distributed-builds-setup.md:267
 msgid "Optimise the remote builder configuration"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:262
+#: ../../../tutorials/nixos/distributed-builds-setup.md:269
 msgid ""
 "To maximise parallelism, enable automatic garbage collection, and prevent "
 "Nix builds from consuming all memory, add the following lines to your "
 "`remote-builder.nix` configuration module:"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:264
+#: ../../../tutorials/nixos/distributed-builds-setup.md:271
 msgid ""
 " {\n"
 "   users.users.remotebuild = {\n"
@@ -511,14 +529,14 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:299
+#: ../../../tutorials/nixos/distributed-builds-setup.md:306
 msgid ""
 "Refer to the [Nix reference manual](https://nix.dev/manual/nix/latest/"
-"command-ref/conf-file) for details on the options available in [`nix."
-"settings`](https://search.nixos.org/options?show=nix.settings)."
+"command-ref/conf-file) for details on the options available in "
+"[`nix.settings`](https://search.nixos.org/options?show=nix.settings)."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:302
+#: ../../../tutorials/nixos/distributed-builds-setup.md:309
 msgid ""
 "Remote builders can have different performance characteristics. For each "
 "`nix.buildMachines` item, set the `maxJobs`, `speedFactor`, and "
@@ -526,32 +544,32 @@ msgid ""
 "This helps Nix on the *local machine* distributing builds the optimal way."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:307
+#: ../../../tutorials/nixos/distributed-builds-setup.md:314
 msgid ""
 "Refer to the [NixOS option documentation on `nix.buildMachines`](https://"
 "search.nixos.org/options?query=nix.buildMachines) for details."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:310
+#: ../../../tutorials/nixos/distributed-builds-setup.md:317
 msgid ""
 "Set the `nix.buildMachines.*.publicHostKey` field to each remote builder's "
 "public host key to secure build distribution against man-in-the-middle "
 "scenarios."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:312
+#: ../../../tutorials/nixos/distributed-builds-setup.md:319
 msgid "Next steps"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:314
+#: ../../../tutorials/nixos/distributed-builds-setup.md:321
 msgid "[](custom-binary-cache) on each remote builder"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:315
+#: ../../../tutorials/nixos/distributed-builds-setup.md:322
 msgid "[](post-build-hooks) to upload store objects to a binary cache"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:317
+#: ../../../tutorials/nixos/distributed-builds-setup.md:324
 msgid ""
 "To set up multiple builders, repeat the instructions in the [](set-up-remote-"
 "builder) section for each remote builder. Add all new remote builders to the "
@@ -559,38 +577,38 @@ msgid ""
 "section."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:321
+#: ../../../tutorials/nixos/distributed-builds-setup.md:328
 msgid ""
 "Configure remote build machines to [host a binary cache](setup-http-binary-"
 "cache) and use them as [preferred binary caches](custom-binary-cache) to "
 "reduce your external traffic."
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:324
+#: ../../../tutorials/nixos/distributed-builds-setup.md:331
 msgid "Alternatives"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:326
+#: ../../../tutorials/nixos/distributed-builds-setup.md:333
 msgid "[nixbuild.net](https://nixbuild.net) - Nix remote builders as a service"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:327
+#: ../../../tutorials/nixos/distributed-builds-setup.md:334
 msgid ""
 "[Hercules CI](https://hercules-ci.com/) - Continuous integration with "
 "automatic build distribution"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:328
+#: ../../../tutorials/nixos/distributed-builds-setup.md:335
 msgid ""
 "[garnix](https://garnix.io/) - Hosted continuous integration with build "
 "distribution"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:330
+#: ../../../tutorials/nixos/distributed-builds-setup.md:337
 msgid "References"
 msgstr ""
 
-#: ../../../tutorials/nixos/distributed-builds-setup.md:332
+#: ../../../tutorials/nixos/distributed-builds-setup.md:339
 msgid ""
 "[Nix reference manual: Settings for distributed builds](https://nix.dev/"
 "manual/nix/latest/command-ref/conf-file#conf-builders)"
