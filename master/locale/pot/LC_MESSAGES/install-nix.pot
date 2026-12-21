@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nix.dev master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-16 08:44+0000\n"
+"POT-Creation-Date: 2026-12-21 17:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,36 +21,37 @@ msgstr ""
 msgid "Install Nix"
 msgstr ""
 
-#: ../../../install-nix.md:4
-msgid "Requirements:"
-msgstr ""
-
-#: ../../../install-nix.md:5
-msgid ""
-"Prior to installation, you might first need to install `xz-utils` or similar "
-"for decompressing the Nix binary tarball (`.tar.xz`) that will be downloaded "
-"via the scripts below."
-msgstr ""
-
 #: ../../../install-nix.md:0
 msgid "Linux"
 msgstr ""
 
-#: ../../../install-nix.md:12 ../../../install-nix.md:26
-msgid "Install Nix via the recommended [multi-user installation]:"
-msgstr ""
-
-#: ../../../install-nix.md:14 ../../../install-nix.md:54
-msgid "$ curl -L https://nixos.org/nix/install | sh -s -- --daemon\n"
-msgstr ""
-
-#: ../../../install-nix.md:18
+#: ../../../install-nix.md:10
 msgid ""
-"On Arch Linux, you can alternatively [install Nix through `pacman`](https://"
+"On Linux running systemd on 64-bit Intel, AMD, or ARM (`x86_64`, `aarch64`), "
+"use the [Nix Installer] for the recommended [multi-user installation]."
+msgstr ""
+
+#: ../../../install-nix.md:12 ../../../install-nix.md:29
+msgid ""
+"$ curl -sSfL https://channels.nixos.org/nix-latest/nix-installer | sh -s -- "
+"install\n"
+msgstr ""
+
+#: ../../../install-nix.md:16
+msgid ""
+"For a [single-user installation], or on other processors Nix supports, see "
+"the [shell installer instructions](https://nix.dev/manual/nix/stable/"
+"installation/installing-binary). The shell installer may require first "
+"installing `xz-utils` to unpack Nix."
+msgstr ""
+
+#: ../../../install-nix.md:19
+msgid ""
+"On Arch Linux, you can [install Nix through `pacman`](https://"
 "wiki.archlinux.org/title/Nix#Installation)."
 msgstr ""
 
-#: ../../../install-nix.md:20
+#: ../../../install-nix.md:21
 msgid ""
 "On Fedora, you can [install Nix via `dnf`](https://src.fedoraproject.org/"
 "rpms/nix)."
@@ -60,76 +61,62 @@ msgstr ""
 msgid "macOS"
 msgstr ""
 
-#: ../../../install-nix.md:28
-msgid "$ curl -L https://nixos.org/nix/install | sh\n"
-msgstr ""
-
-#: ../../../install-nix.md:33
-msgid "**Updating to macOS 15 Sequoia**"
-msgstr ""
-
-#: ../../../install-nix.md:35
-msgid "If you recently updated to macOS 15 Sequoia and are getting the error"
-msgstr ""
-
-#: ../../../install-nix.md:36
-msgid "error: the user '_nixbld1' in the group 'nixbld' does not exist\n"
-msgstr ""
-
-#: ../../../install-nix.md:39
+#: ../../../install-nix.md:27
 msgid ""
-"when running Nix commands, refer to GitHub issue [NixOS/nix#10892](https://"
-"github.com/NixOS/nix/issues/10892) for instructions to fix your installation "
-"without reinstalling."
+"On macOS with Apple Silicon (`aarch64`), use the [Nix Installer] for the "
+"recommended [multi-user installation]."
+msgstr ""
+
+#: ../../../install-nix.md:34
+msgid ""
+"Intel Macs (`x86_64-darwin`) are not supported since [Nix 2.36](https://"
+"nix.dev/manual/nix/latest/release-notes/rl-2.36) and [Nixpkgs 26.11](https://"
+"nixos.org/manual/nixpkgs/stable/release-notes#x86_64-darwin-26.11)."
 msgstr ""
 
 #: ../../../install-nix.md:0
 msgid "Windows (WSL2)"
 msgstr ""
 
-#: ../../../install-nix.md:46
-msgid "Install Nix via the recommended [single-user installation]:"
-msgstr ""
-
-#: ../../../install-nix.md:48
-msgid "$ curl -L https://nixos.org/nix/install | sh -s -- --no-daemon\n"
-msgstr ""
-
-#: ../../../install-nix.md:52
+#: ../../../install-nix.md:41
 msgid ""
-"However, if you have [systemd support] enabled, install Nix via the "
-"recommended [multi-user installation]:"
+"[Install a Linux distribution with WSL2](https://learn.microsoft.com/en-us/"
+"windows/wsl/install), then follow the Linux instructions."
+msgstr ""
+
+#: ../../../install-nix.md:44
+msgid "WSL1 is not supported."
 msgstr ""
 
 #: ../../../install-nix.md:0
 msgid "Docker"
 msgstr ""
 
-#: ../../../install-nix.md:64
+#: ../../../install-nix.md:51
 msgid "Start a Docker shell with Nix:"
 msgstr ""
 
-#: ../../../install-nix.md:66
+#: ../../../install-nix.md:53
 msgid "$ docker run -it nixos/nix\n"
 msgstr ""
 
-#: ../../../install-nix.md:70
+#: ../../../install-nix.md:57
 msgid "Or start a Docker shell with Nix exposing a `workdir` directory:"
 msgstr ""
 
-#: ../../../install-nix.md:72
+#: ../../../install-nix.md:59
 msgid ""
 "$ mkdir workdir\n"
 "$ docker run -it -v $(pwd)/workdir:/workdir nixos/nix\n"
 msgstr ""
 
-#: ../../../install-nix.md:77
+#: ../../../install-nix.md:64
 msgid ""
 "The `workdir` example from above can also be used to start hacking on "
 "Nixpkgs:"
 msgstr ""
 
-#: ../../../install-nix.md:79
+#: ../../../install-nix.md:66
 msgid ""
 "$ git clone git@github.com:NixOS/nixpkgs\n"
 "$ docker run -it -v $(pwd)/nixpkgs:/nixpkgs nixos/nix\n"
@@ -137,15 +124,15 @@ msgid ""
 "bash-5.1# find ./result # this symlink points to the build package\n"
 msgstr ""
 
-#: ../../../install-nix.md:89
+#: ../../../install-nix.md:76
 msgid "Verify installation"
 msgstr ""
 
-#: ../../../install-nix.md:91
+#: ../../../install-nix.md:78
 msgid "Check the installation by opening **a new terminal** and typing:"
 msgstr ""
 
-#: ../../../install-nix.md:93
+#: ../../../install-nix.md:80
 msgid ""
 "$ nix --version\n"
 "nix (Nix) 2.11.0\n"
