@@ -57,9 +57,9 @@
     "branch" : "master",
     "commit" : 
     {
-      "date" : "2026-09-22 13:11:26 +0200",
-      "hash" : "f962ac731fb7f0af2be4cd99fe4dc4719e0a3b51",
-      "title" : "site: bump astro & s\u00e4tteri"
+      "date" : "2026-12-27 18:23:27 +0100",
+      "hash" : "fc88c9d55cd233a452b2b9944aa28fc43547d7cd",
+      "title" : "sources: bump nixpkgs master for site"
     }
   },
   "type" : "branch",
